@@ -50,9 +50,15 @@ jobs:
           test "$on" -eq 0
 
       - name: Generate and report
+        shell: bash
         run: |
           node bin/loom gen examples/pump.fixed.json --out out
+          set +e
           node bin/loom report examples/pump.broken.json --html out/twin.html
+          code=$?
+          set -e
+          echo "report exit=$code"
+          test "$code" -eq 1
           test -s out/src/pump.c
           test -s out/config/slm.cfg
           test -s out/twin.html
