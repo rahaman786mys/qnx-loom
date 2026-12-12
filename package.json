@@ -1,0 +1,16 @@
+{
+  "name": "qnx-loom",
+  "version": "0.1.0",
+  "description": "Design, simulate and generate QNX microkernel systems: IPC, priority inheritance, deadlines and resource managers.",
+  "type": "module",
+  "bin": {
+    "loom": "bin/loom"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Apache-2.0"
+}

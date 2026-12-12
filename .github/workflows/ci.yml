@@ -1,0 +1,58 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20", "22", "24"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Broken pump exits 1
+        shell: bash
+        run: |
+          set +e
+          node bin/loom check examples/pump.broken.json
+          code=$?
+          set -e
+          echo "exit=$code"
+          test "$code" -eq 1
+
+      - name: Fixed pump exits 0
+        run: node bin/loom check examples/pump.fixed.json
+
+      - name: Priority inheritance changes the outcome
+        shell: bash
+        run: |
+          set +e
+          node bin/loom simulate examples/inversion.off.json
+          off=$?
+          node bin/loom simulate examples/inversion.on.json
+          on=$?
+          set -e
+          echo "off=$off on=$on"
+          test "$off" -eq 1
+          test "$on" -eq 0
+
+      - name: Generate and report
+        run: |
+          node bin/loom gen examples/pump.fixed.json --out out
+          node bin/loom report examples/pump.broken.json --html out/twin.html
+          test -s out/src/pump.c
+          test -s out/config/slm.cfg
+          test -s out/twin.html

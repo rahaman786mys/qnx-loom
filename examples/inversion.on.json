@@ -1,0 +1,32 @@
+{
+  "schema": "qnx-loom/0",
+  "name": "inversion-on",
+  "tick_ms": 1,
+  "hyperperiod_ms": 100,
+  "priority_inheritance": true,
+  "services": [
+    {
+      "name": "slow",
+      "channel": "/dev/slow",
+      "priority": 5,
+      "wcet_ms": 5,
+      "calls": []
+    }
+  ],
+  "clients": [
+    {
+      "name": "critical",
+      "priority": 30,
+      "period_ms": 20,
+      "wcet_ms": 1,
+      "calls": ["slow"]
+    },
+    {
+      "name": "background",
+      "priority": 10,
+      "period_ms": 50,
+      "wcet_ms": 15,
+      "calls": []
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "qnx-loom/0",
+  "name": "infusion-pump-fixed",
+  "tick_ms": 1,
+  "hyperperiod_ms": 100,
+  "priority_inheritance": true,
+  "timeout_ms": 50,
+  "partitions": [
+    { "name": "control", "budget_percent": 50 },
+    { "name": "io", "budget_percent": 40 }
+  ],
+  "services": [
+    {
+      "name": "pump",
+      "channel": "/dev/pump",
+      "priority": 25,
+      "partition": "io",
+      "wcet_ms": 2,
+      "calls": []
+    },
+    {
+      "name": "sensor",
+      "channel": "/dev/sensor",
+      "priority": 20,
+      "partition": "io",
+      "wcet_ms": 2,
+      "calls": []
+    },
+    {
+      "name": "logger",
+      "channel": "/dev/logger",
+      "priority": 8,
+      "partition": "io",
+      "wcet_ms": 1,
+      "calls": []
+    }
+  ],
+  "clients": [
+    {
+      "name": "control",
+      "priority": 30,
+      "partition": "control",
+      "period_ms": 10,
+      "wcet_ms": 1,
+      "calls": ["pump", "logger"]
+    },
+    {
+      "name": "monitor",
+      "priority": 20,
+      "partition": "io",
+      "period_ms": 20,
+      "wcet_ms": 1,
+      "calls": ["sensor"]
+    }
+  ]
+}

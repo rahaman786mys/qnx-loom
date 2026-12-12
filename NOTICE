@@ -1,0 +1,9 @@
+qnx-loom
+Copyright 2026 Rahaman
+
+QNX is a trademark of BlackBerry Limited. This project is not affiliated with or
+endorsed by BlackBerry.
+
+The QNX API names and semantics described in docs/qnx-mapping.md are documented
+behaviour of QNX SDP 8.0. No QNX source code is included. Generated C skeletons are
+original templates intended to be compiled with the QNX toolchain.
