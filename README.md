@@ -34,6 +34,8 @@ node bin/loom simulate examples/inversion.on.json
 # same system with PI on: every deadline met
 ```
 
+[Watch the 2:32 demo](https://youtu.be/vFeECbKm0n8).
+
 Generate and visualise:
 
 ```bash

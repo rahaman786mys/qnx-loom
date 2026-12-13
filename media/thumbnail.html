@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#070d18;color:#e2e8f0;font-family:ui-sans-serif,system-ui,sans-serif}
+.stage{position:relative;width:1280px;height:720px;padding:54px 64px;background:radial-gradient(900px 520px at 78% 20%,#12233d 0%,#070d18 62%)}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:18px}
+.brand{font:600 26px/1 ui-sans-serif;letter-spacing:-.02em}.brand b{color:#5eead4}
+.kicker{font:11px ui-monospace,Consolas,monospace;letter-spacing:.18em;color:#94a3b8;text-transform:uppercase}
+h1{font:500 78px/.96 Georgia,serif;margin:46px 0 18px;letter-spacing:-.03em;max-width:760px}
+h1 em{color:#5eead4;font-style:italic}
+p.sub{font-size:24px;color:#cbd5e1;max-width:620px;margin:0 0 28px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.badge{border:1px solid #334155;border-radius:999px;padding:7px 14px;font-size:13px;color:#94a3b8}
+.badge.bad{border-color:#7f1d1d;color:#fca5a5}.badge.good{border-color:#14532d;color:#86efac}
+.graph{position:absolute;right:70px;bottom:90px;width:390px;height:300px}
+.note{position:absolute;left:64px;bottom:44px;font:12px ui-monospace;color:#64748b}
+</style></head><body><div class="stage">
+<div class="top"><div class="brand">QNX <b>Loom</b></div><div class="kicker">design · simulate · generate</div></div>
+<h1>Weave a system<br/>that cannot <em>deadlock.</em></h1>
+<p class="sub">Simulate QNX IPC, priority inheritance and APS budgets — then generate the code.</p>
+<div class="row"><span class="badge">QNX 8.0 IPC</span><span class="badge">priority inheritance</span><span class="badge bad">21ms &gt; 20ms</span><span class="badge good">PI on: all deadlines met</span></div>
+<svg class="graph" viewBox="0 0 390 300" aria-hidden="true">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="22" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#64748b"/></marker></defs>
+<line x1="195" y1="44" x2="100" y2="150" stroke="#f87171" stroke-width="2.2" marker-end="url(#a)"/>
+<line x1="100" y1="150" x2="290" y2="150" stroke="#f87171" stroke-width="2.2" marker-end="url(#a)"/>
+<line x1="290" y1="150" x2="195" y2="44" stroke="#475569" stroke-width="1.3" marker-end="url(#a)"/>
+<circle cx="195" cy="44" r="30" fill="#1d4ed8" stroke="#94a3b8" stroke-width="1.6"/><text x="195" y="49" text-anchor="middle" fill="#f8fafc" font-size="12">control</text>
+<circle cx="100" cy="150" r="30" fill="#0f766e" stroke="#f87171" stroke-width="2"/><text x="100" y="155" text-anchor="middle" fill="#f8fafc" font-size="12">sensor</text>
+<circle cx="290" cy="150" r="30" fill="#0f766e" stroke="#f87171" stroke-width="2"/><text x="290" y="155" text-anchor="middle" fill="#f8fafc" font-size="12">pump</text>
+<text x="100" y="208" text-anchor="middle" fill="#94a3b8" font-size="9">service p10</text>
+<text x="290" y="208" text-anchor="middle" fill="#94a3b8" font-size="9">service p15</text>
+<text x="195" y="96" text-anchor="middle" fill="#fca5a5" font-size="10">call cycle</text>
+<circle cx="195" cy="250" r="26" fill="#1d4ed8" stroke="#94a3b8" stroke-width="1.6"/><text x="195" y="255" text-anchor="middle" fill="#f8fafc" font-size="11">monitor</text>
+<line x1="195" y1="224" x2="120" y2="180" stroke="#475569" stroke-width="1.2" marker-end="url(#a)"/>
+</svg>
+<div class="note">github.com/rahaman786mys/qnx-loom · Apache-2.0</div>
+</div></body></html>

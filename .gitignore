@@ -3,3 +3,10 @@ dist/
 node_modules/
 *.log
 .DS_Store
+media/frames/
+media/narration.wav
+media/narration.mp3
+media/video.html
+media/cues.json
+media/captures/
+media/gen-out/
