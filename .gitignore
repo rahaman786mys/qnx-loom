@@ -10,3 +10,4 @@ media/video.html
 media/cues.json
 media/captures/
 media/gen-out/
+media/__pycache__/
